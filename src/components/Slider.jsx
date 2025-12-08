@@ -49,7 +49,7 @@ const Slider = ({ movies = [], title = 'Featured Movies' }) => {
       </h2>
 
       <div className="relative">
-        <div className="flex gap-4 overflow-x-auto scrollbar-hide">
+<div className="flex gap-4 overflow-y-hidden overflow-x-auto scrollbar scrollbar-thumb-primary scrollbar-track-dark-card scrollbar-thin">
           <AnimatePresence mode="wait">
             {visibleMovies.map((movie, index) => (
               <motion.div

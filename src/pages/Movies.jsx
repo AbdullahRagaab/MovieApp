@@ -174,7 +174,7 @@ const Movies = () => {
                 </button>
               )}
             </div>
-            <div className="space-y-2 max-h-48 overflow-y-auto">
+                <div className="space-y-2 max-h-48 overflow-y-auto scrollbar scrollbar-thin scrollbar-thumb-primary scrollbar-track-dark-card">
               {genres.map((genre) => (
                 <label
                   key={genre.id}
@@ -241,7 +241,7 @@ const Movies = () => {
                 </button>
               )}
             </div>
-            <div className="space-y-2 max-h-48 overflow-y-auto">
+            <div className="space-y-2 max-h-48 overflow-y-auto scrollbar scrollbar-thin scrollbar-thumb-primary scrollbar-track-dark-card">
               {YEAR_OPTIONS.map((option) => (
                 <button
                   key={option.value}
