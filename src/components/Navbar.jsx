@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useThemeStore } from '../store/themeStore';
 import SearchBar from './SearchBar';
 import { motion } from 'framer-motion';
+import filmIcon from '../../public/icons8-film-white.png';
+
 
 /**
  * Navbar Component
@@ -25,7 +27,7 @@ const Navbar = () => {
               className="flex items-center gap-2 hover:opacity-80 transition-opacity"
             >
               <div className="bg-slate-200 text-white px-3 py-2 rounded-lg font-bold text-xl">
-                <img src='../../public/icons8-film-white.png' alt='Logo' className='w-8 h-8'/>
+                <img src={filmIcon} alt='Logo' className='w-8 h-8'/>
               </div>
               <span className="font-bold text-xl text-gray-900 dark:text-gray-100 hidden sm:inline">
                 Filmorama
