@@ -1,10 +1,10 @@
-import { Github, Linkedin, Twitter } from 'lucide-react';
+import { Github, Globe, Linkedin, Twitter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 /**
  * Footer Component
- * Bottom navigation and information footer
- */
+ * Bottom navigation and information footer// Pagination
+ */ 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -15,11 +15,11 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <div className="bg-primary text-white px-3 py-2 rounded-lg font-bold text-xl">
-                🎬
+              <div className="bg-slate-200 text-white px-3 py-2 rounded-lg font-bold text-xl">
+                <img src='../../public/icons8-film-white.png' alt='Logo' className='w-8 h-8'/>
               </div>
               <span className="font-bold text-xl text-gray-900 dark:text-gray-100">
-                MovieFlix
+                Filmorama
               </span>
             </div>
             <p className="text-gray-600 dark:text-gray-400 text-sm">
@@ -93,26 +93,35 @@ const Footer = () => {
             </h4>
             <div className="flex gap-4">
               <a
-                href="#"
+                href="https://abdullah-ragab-portfolio.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
+                aria-label="Portfolio"
+                >
+                <Globe className="w-5 h-5" />
+                </a>
+
+                <a
+                href="https://github.com/AbdullahRagaab"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
                 aria-label="GitHub"
-              >
+                >
                 <Github className="w-5 h-5" />
-              </a>
+                </a>
+
               <a
-                href="#"
+                href="https://www.linkedin.com/in/abdullah-ragabb/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
                 aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
+                >
+                 <Linkedin className="w-5 h-5" />
               </a>
+
             </div>
           </div>
         </div>
@@ -120,8 +129,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="border-t border-gray-200 dark:border-dark-border pt-8">
           <p className="text-center text-sm text-gray-600 dark:text-gray-400">
-            © {currentYear} MovieFlix. All rights reserved. | Built with React,
-            Vite & Tailwind CSS
+            © {currentYear} Filmorama. All rights reserved. | Abdullah Ragab
           </p>
         </div>
       </div>

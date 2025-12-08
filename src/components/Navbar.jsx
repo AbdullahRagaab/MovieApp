@@ -24,11 +24,11 @@ const Navbar = () => {
               to="/"
               className="flex items-center gap-2 hover:opacity-80 transition-opacity"
             >
-              <div className="bg-primary text-white px-3 py-2 rounded-lg font-bold text-xl">
-                🎬
+              <div className="bg-slate-200 text-white px-3 py-2 rounded-lg font-bold text-xl">
+                <img src='../../public/icons8-film-white.png' alt='Logo' className='w-8 h-8'/>
               </div>
               <span className="font-bold text-xl text-gray-900 dark:text-gray-100 hidden sm:inline">
-                MovieFlix
+                Filmorama
               </span>
             </Link>
 
