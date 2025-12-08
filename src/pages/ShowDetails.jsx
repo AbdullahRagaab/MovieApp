@@ -1,0 +1,84 @@
+import React, { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import MainLayout from '../layouts/MainLayout';
+import { getShowDetails } from '../api/tmdbApi';
+import { TMDB_IMAGE_BASE_URL } from '../constants/api';
+
+const ShowDetails = () => {
+  const { id } = useParams();
+  const [show, setShow] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetch = async () => {
+      try {
+        setLoading(true);
+        const res = await getShowDetails(id);
+        setShow(res.data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetch();
+  }, [id]);
+
+  if (loading || !show) {
+    return (
+      <MainLayout>
+        <div className="shimmer h-96 rounded-lg" />
+      </MainLayout>
+    );
+  }
+
+  return (
+    <MainLayout>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <img src={`${TMDB_IMAGE_BASE_URL}${show.poster_path}`} alt={show.name} className="w-full rounded-lg" />
+        </div>
+        <div className="md:col-span-2">
+          <h1 className="text-4xl font-bold mb-2">{show.name}</h1>
+          <p className="text-gray-500 mb-4">{show.tagline}</p>
+
+          <h3 className="font-semibold text-lg mb-2">Overview</h3>
+          <p className="text-gray-700 mb-6">{show.overview}</p>
+
+          <h3 className="font-semibold text-lg mb-2">Seasons</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            {show.seasons?.map((s) => (
+              <div key={s.id} className="card p-2">
+                <p className="font-semibold">{s.name}</p>
+                <p className="text-sm text-gray-500">Episodes: {s.episode_count}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="font-semibold text-lg mb-2">Cast</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            {show.credits?.cast?.slice(0, 8).map((c) => (
+              <div key={c.cast_id} className="text-center">
+                <img src={c.profile_path ? `${TMDB_IMAGE_BASE_URL}${c.profile_path}` : ''} alt={c.name} className="w-full h-40 object-cover rounded-lg mb-2" />
+                <p className="text-sm font-semibold">{c.name}</p>
+                <p className="text-xs text-gray-500">as {c.character}</p>
+              </div>
+            ))}
+          </div>
+
+          <h3 className="font-semibold text-lg mb-2">Similar Shows</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {show.similar?.results?.slice(0, 8).map((m) => (
+              <div key={m.id} className="card p-2">
+                <img src={`${TMDB_IMAGE_BASE_URL}${m.poster_path}`} alt={m.name} className="w-full h-48 object-cover rounded" />
+                <p className="mt-2 text-sm font-semibold">{m.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </MainLayout>
+  );
+};
+
+export default ShowDetails;
