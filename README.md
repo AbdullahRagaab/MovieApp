@@ -4,7 +4,7 @@ Filmorama is a polished, responsive Movie & TV discovery web application built w
 
 This repository contains a production-ready frontend (no authentication) built using modern tools and best practices.
 
-**Live demo:** (local deploy) — run locally following the instructions below.
+**Live demo:** (https://abdullah-filmorama-app.vercel.app/).
 
 **Highlights**
 - Clean, Figma-like UI built with Tailwind CSS and Framer Motion animations
@@ -51,74 +51,26 @@ This repository contains a production-ready frontend (no authentication) built u
 - Dashboard: Chart.js visualizations (popular genres, top-rated summary, movies by year)
 - Shared components: `Navbar`, `Footer`, `MovieCard`, `MovieGrid`, `Slider`, `SearchBar`, `Pagination`, chart components
 
-Prerequisites
-- Node.js (>= 18 recommended)
-- npm (or Yarn)
-
-Quick start (PowerShell)
-
-```powershell
-cd C:\Users\AbdullahRagab\Desktop\Movie
-npm install
-npm run dev
-```
-
-Open http://localhost:5173 in your browser.
-
-Environment / TMDB API key
-- The app consumes the TMDB REST API and requires an API key. You can provide it in one of two ways:
-	- Recommended (env): create a `.env` file in the project root with `VITE_TMDB_API_KEY=your_tmdb_api_key` and update `src/constants/api.js` to pull from `import.meta.env.VITE_TMDB_API_KEY`.
-	- Quick edit: replace the placeholder value in `src/constants/api.js` at `TMDB_API_KEY` with your key.
-
-Important: Do NOT commit your secret API key to public repositories. Add `.env` to `.gitignore` (already configured).
-
-Project structure (key folders)
-- `src/api/` — API wrapper and TMDB endpoints (`tmdbApi.js`)
-- `src/store/` — Zustand stores (`themeStore.js`, `searchStore.js`, `filtersStore.js`)
-- `src/components/` — Reusable UI components (cards, grid, slider, pagination, search)
-- `src/layouts/` — Application layouts (MainLayout)
-- `src/pages/` — Application pages (Home, Movies, Shows, Details, Search, Genres)
-- `src/pages/dashboard/` — Dashboard and Chart components
-- `src/constants/` — API constants and configuration
-- `src/utils/` — Helper utilities (formatters, debounce)
-- `src/styles/` — Tailwind CSS entry and design tokens
-
-Scripts
-- `npm run dev` — Start Vite dev server (development)
-- `npm run build` — Build production bundle (output: `dist`)
-- `npm run preview` — Preview production build locally
-
-Production & deployment
-- The project builds to a static site (SPA) that can be deployed to platforms like Vercel, Netlify, or any static host. Typical flow:
-	1. `npm run build` to generate `dist/`
-	2. Deploy contents of `dist/` to your host
-
-Performance & Security notes
-- Use a server-side environment (or Vercel environment variables) to store your TMDB API key for production. Avoid embedding secrets into client-side code when possible.
-- Consider server-side caching (or edge caching) to reduce TMDB requests and improve rate-limit behavior.
-
-Customization
-- Theme: The app has a dark/light theme controlled by `zustand` (`src/store/themeStore.js`). You can customize Tailwind variables in `tailwind.config.js` and `src/styles/index.css`.
-- Add/remove TMDB endpoints in `src/api/tmdbApi.js`.
-
-Troubleshooting
-- If the dev server fails to start:
-	- Ensure dependencies are installed: `npm install`
-	- Check Node version: `node -v`
-	- Inspect terminal errors and share the logs if you need help
-- If API requests return 401/403: verify your TMDB API key and ensure it is enabled and correctly provided.
-
-Contributing
-- Contributions are welcome. Please open issues for bugs or feature requests. For code changes, create a pull request with clear descriptions and tests where appropriate.
-
-License & credits
-- This project is provided as-is for learning/portfolio use. Replace or add a license file as needed for your project.
-- Data provided by The Movie Database (TMDB): https://www.themoviedb.org
-
-Contact
-- Built by the project owner. For questions, debugging help, or improvements, open an issue in this repository.
-
 ---
 
-Thank you for using Filmorama — a responsive, modern movie discovery frontend powered by TMDB.
+<img width="1363" height="647" alt="Image" src="https://github.com/user-attachments/assets/92a8e6e4-08fe-48a8-8072-db5f748aa8e2" />
 
+<img width="1356" height="642" alt="Image" src="https://github.com/user-attachments/assets/dc70da95-f424-478d-949b-d22c3ca215eb" />
+
+<img width="1343" height="634" alt="Image" src="https://github.com/user-attachments/assets/78fd235a-0bb1-40fb-a1aa-b11c35485872" />
+
+<img width="1344" height="626" alt="Image" src="https://github.com/user-attachments/assets/e68da25c-e50e-43c9-8281-be129e014e19" />
+
+<img width="1339" height="624" alt="Image" src="https://github.com/user-attachments/assets/ba47215d-b233-4f03-af2e-6182dede4a7b" />
+
+<img width="1336" height="629" alt="Image" src="https://github.com/user-attachments/assets/a9254523-e2a2-4ded-8a50-d4f1f3035b2b" />
+
+<img width="1340" height="634" alt="Image" src="https://github.com/user-attachments/assets/92027c10-8fe5-4e2b-a224-c4fb8a554e15" />
+
+<img width="1329" height="625" alt="Image" src="https://github.com/user-attachments/assets/c00791e8-0530-40b0-8857-fca0781d41d1" />
+
+<img width="1340" height="636" alt="Image" src="https://github.com/user-attachments/assets/266c4e96-bd2f-423e-bcdd-90d704bbecdc" />
+
+<img width="1343" height="632" alt="Image" src="https://github.com/user-attachments/assets/b669dbb8-7563-4cae-a4c0-a1209eafecc6" />
+
+<img width="1329" height="627" alt="Image" src="https://github.com/user-attachments/assets/a4be7ed5-79ca-4964-baed-596357dc8be7" />
