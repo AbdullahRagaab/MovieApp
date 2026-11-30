@@ -10,6 +10,7 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 | --- | --- |
 | ![Movies, top rated](docs/screenshots/movies-top-rated.png)<br>Movies with filters and sorting | ![Movie details](docs/screenshots/movie-details.png)<br>Movie details with linked cast |
 | ![Search](docs/screenshots/search.png)<br>Search across people, movies and shows | ![Dashboard](docs/screenshots/dashboard.png)<br>Dashboard |
+| ![Watchlist](docs/screenshots/watchlist.png)<br>Watchlist saved in the browser | |
 
 ## Features
 
@@ -19,6 +20,7 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 - Movie and TV details: overview, rating, runtime, cast, similar titles, seasons
 - Actor pages: biography, known for, photos. Cast members link to their page
 - Search across movies, TV shows and people, with pagination
+- Trailers: a Watch trailer button on movie and show pages opens the official YouTube trailer (or teaser) in a window. It is hidden when TMDB has none
 - Browse by genre
 - Watchlist: save movies and shows with the bookmark button on cards and detail pages. The list is stored in this browser (localStorage), so it is not synced between devices
 - Dashboard with Chart.js charts (release years, genres and ratings of popular movies)
@@ -57,7 +59,7 @@ Open http://localhost:5173.
 
 ## Tests and CI
 
-`npm test` runs the Vitest suite: URL filter parsing, the watchlist store (including corrupt storage), the watchlist button, the Watchlist page and the Movies page with a mocked TMDB API. GitHub Actions (`.github/workflows/ci.yml`) runs the tests and a production build on every push to `main` and on pull requests. Tests use mocked data, so no TMDB key is needed.
+`npm test` runs the Vitest suite: URL filter parsing, the watchlist store (including corrupt storage), the watchlist button, the trailer picker and window, the Watchlist page and the Movies page with a mocked TMDB API. GitHub Actions (`.github/workflows/ci.yml`) runs the tests and a production build on every push to `main` and on pull requests. Tests use mocked data, so no TMDB key is needed.
 
 ## Project structure
 
