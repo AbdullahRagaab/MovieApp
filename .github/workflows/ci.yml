@@ -17,5 +17,3 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-        env:
-          VITE_TMDB_API_KEY: ci-placeholder

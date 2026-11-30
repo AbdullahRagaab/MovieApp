@@ -33,7 +33,7 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 - React 18, Vite, React Router
 - Tailwind CSS, Framer Motion, Lucide icons
 - Zustand for state (theme, search history, watchlist)
-- Axios for TMDB requests
+- Axios for TMDB requests, sent through a small Vercel function that keeps the API key on the server
 - Chart.js with react-chartjs-2
 
 ## Run locally
@@ -44,7 +44,7 @@ You need Node.js 18 or newer and a free TMDB API key (v3).
 git clone https://github.com/AbdullahRagaab/MovieApp.git
 cd MovieApp
 npm install
-echo "VITE_TMDB_API_KEY=your_tmdb_v3_key" > .env
+echo "TMDB_API_KEY=your_tmdb_v3_key" > .env
 npm run dev
 ```
 
@@ -76,7 +76,7 @@ src/
 
 ## Deploy
 
-The app is deployed on Vercel. Set `VITE_TMDB_API_KEY` in the project settings. `vercel.json` rewrites all routes to `index.html` so deep links and refresh work.
+The app is deployed on Vercel. Set `TMDB_API_KEY` (a TMDB v3 key) in the project settings. It is used only by the serverless function in `api/tmdb.js`, which forwards requests to TMDB and adds the key on the server, so the key is not in the browser bundle. In development, Vite proxies `/api/tmdb` the same way. `vercel.json` rewrites all routes to `index.html` so deep links and refresh work.
 
 ## Credits
 
