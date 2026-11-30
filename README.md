@@ -14,12 +14,13 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 ## Features
 
 - Home with a featured title, trending slider, and popular, top rated and upcoming rows
-- Movies: filter by genre, rating and year, sort by trending, top rated (with a minimum vote count), newest or highest grossing, paginated
+- Movies: filter by genre, rating and year, sort by trending, top rated (with a minimum vote count), newest or highest grossing, paginated. Filters, sort and page live in the URL (for example `/movies?genres=28&year=2020&page=2`), so a filtered view can be shared, survives a refresh and works with the back button
 - TV Shows: popular, top rated and airing today
 - Movie and TV details: overview, rating, runtime, cast, similar titles, seasons
 - Actor pages: biography, known for, photos. Cast members link to their page
 - Search across movies, TV shows and people, with pagination
 - Browse by genre
+- Watchlist: save movies and shows with the bookmark button on cards and detail pages. The list is stored in this browser (localStorage), so it is not synced between devices
 - Dashboard with Chart.js charts (release years, genres and ratings of popular movies)
 - Dark and light theme, saved between visits
 - Loading skeletons and error messages with a retry button
@@ -29,7 +30,7 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 
 - React 18, Vite, React Router
 - Tailwind CSS, Framer Motion, Lucide icons
-- Zustand for state (theme, search history, filters)
+- Zustand for state (theme, search history, watchlist)
 - Axios for TMDB requests
 - Chart.js with react-chartjs-2
 
@@ -50,8 +51,13 @@ Open http://localhost:5173.
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server |
+| `npm test` | Run the unit and component tests (Vitest, React Testing Library) |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
+
+## Tests and CI
+
+`npm test` runs the Vitest suite: URL filter parsing, the watchlist store (including corrupt storage), the watchlist button, the Watchlist page and the Movies page with a mocked TMDB API. GitHub Actions (`.github/workflows/ci.yml`) runs the tests and a production build on every push to `main` and on pull requests. Tests use mocked data, so no TMDB key is needed.
 
 ## Project structure
 

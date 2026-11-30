@@ -55,6 +55,12 @@ const Navbar = () => {
                 Genres
               </Link>
               <Link
+                to="/watchlist"
+                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
+              >
+                Watchlist
+              </Link>
+              <Link
                 to="/dashboard"
                 className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
               >

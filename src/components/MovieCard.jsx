@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Star, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { TMDB_IMAGE_BASE_URL } from '../constants/api';
+import WatchlistButton from './WatchlistButton';
 import { formatRating, truncateText } from '../utils/helpers';
 
 /**
@@ -54,6 +55,8 @@ const MovieCard = ({ movie, isShow = false }) => {
             <Play className="w-6 h-6 text-white fill-white" />
           </div>
         </motion.div>
+
+        <WatchlistButton movie={movie} isTv={isTv} />
 
         {/* Rating Badge */}
         <div className="absolute top-2 right-2 bg-primary text-white px-2 py-1 rounded-full text-sm font-bold flex items-center gap-1">
