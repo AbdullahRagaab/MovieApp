@@ -67,7 +67,7 @@ src/
   components/   Navbar, Footer, MovieCard, MovieGrid, Slider, SearchBar, Pagination, ErrorState
   constants/    API settings, sort and filter options
   layouts/      Page layout
-  pages/        Home, Movies, Shows, details, Actor, Search, Genres, Dashboard
+  pages/        Home, Movies, Shows, details, Actor, Search, Genres, Watchlist, Dashboard
   store/        Zustand stores
   utils/        Helpers
 ```
