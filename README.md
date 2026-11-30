@@ -25,6 +25,9 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 - Watchlist: save movies and shows with the bookmark button on cards and detail pages. The list is stored in this browser (localStorage), so it is not synced between devices
 - Dashboard with Chart.js charts (release years, genres and ratings of popular movies)
 - Dark and light theme, saved between visits
+- Works on phones: a menu button replaces the top links on small screens
+- Accessibility basics: skip link, labelled controls, current page marked in the menu, keyboard focus on cards and the trailer window
+- Page titles per page, plus description and share-preview tags
 - Loading skeletons and error messages with a retry button
 - Direct links and page refresh work on every route
 
@@ -53,13 +56,14 @@ Open http://localhost:5173.
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server |
+| `npm run lint` | Check the code with ESLint |
 | `npm test` | Run the unit and component tests (Vitest, React Testing Library) |
 | `npm run build` | Production build in `dist/` |
 | `npm run preview` | Serve the production build locally |
 
 ## Tests and CI
 
-`npm test` runs the Vitest suite: URL filter parsing, the watchlist store (including corrupt storage), the watchlist button, the trailer picker and window, the Watchlist page and the Movies page with a mocked TMDB API. GitHub Actions (`.github/workflows/ci.yml`) runs the tests and a production build on every push to `main` and on pull requests. Tests use mocked data, so no TMDB key is needed.
+`npm test` runs the Vitest suite: URL filter parsing, the watchlist store (including corrupt storage), the watchlist button, the trailer picker and window, the Watchlist page and the Movies page with a mocked TMDB API. GitHub Actions (`.github/workflows/ci.yml`) runs lint, the tests and a production build on every push to `main` and on pull requests. Tests use mocked data, so no TMDB key is needed.
 
 ## Project structure
 

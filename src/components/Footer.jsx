@@ -60,6 +60,14 @@ const Footer = () => {
               </li>
               <li>
                 <Link
+                  to="/watchlist"
+                  className="hover:text-primary transition-colors"
+                >
+                  Watchlist
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/dashboard"
                   className="hover:text-primary transition-colors"
                 >

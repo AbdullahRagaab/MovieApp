@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import TrailerButton from '../components/TrailerButton';
 import WatchlistButton from '../components/WatchlistButton';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { useParams, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import ErrorState from '../components/ErrorState';
@@ -10,6 +11,7 @@ import { TMDB_IMAGE_BASE_URL } from '../constants/api';
 const ShowDetails = () => {
   const { id } = useParams();
   const [show, setShow] = useState(null);
+  usePageTitle(show?.name);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);

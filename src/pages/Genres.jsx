@@ -3,8 +3,10 @@ import MainLayout from '../layouts/MainLayout';
 import ErrorState from '../components/ErrorState';
 import MovieGrid from '../components/MovieGrid';
 import { getMovieGenres, discoverMovies } from '../api/tmdbApi';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const Genres = () => {
+  usePageTitle('Genres');
   const [genres, setGenres] = useState([]);
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(false);

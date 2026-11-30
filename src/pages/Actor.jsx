@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { useParams, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import ErrorState from '../components/ErrorState';
@@ -8,6 +9,7 @@ import { TMDB_IMAGE_BASE_URL } from '../constants/api';
 const Actor = () => {
   const { id } = useParams();
   const [actor, setActor] = useState(null);
+  usePageTitle(actor?.name);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);

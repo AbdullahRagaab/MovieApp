@@ -13,12 +13,14 @@ import {
   getUpcomingMovies,
 } from '../api/tmdbApi';
 import { TMDB_BACKDROP_URL } from '../constants/api';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 /**
  * Home Page
  * Landing page with featured content and popular movies
  */
 const Home = () => {
+  usePageTitle('');
   const navigate = useNavigate();
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [popularMovies, setPopularMovies] = useState([]);

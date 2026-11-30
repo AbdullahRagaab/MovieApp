@@ -3,6 +3,7 @@ import { Bookmark } from 'lucide-react';
 import MainLayout from '../layouts/MainLayout';
 import MovieCard from '../components/MovieCard';
 import { useWatchlistStore } from '../store/watchlistStore';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const toCardData = (i) => ({
   id: i.id,
@@ -16,6 +17,7 @@ const toCardData = (i) => ({
 });
 
 const Watchlist = () => {
+  usePageTitle('My Watchlist');
   const items = useWatchlistStore((s) => s.items);
   const clear = useWatchlistStore((s) => s.clear);
 

@@ -6,6 +6,7 @@ import Pagination from '../components/Pagination';
 import ErrorState from '../components/ErrorState';
 import { multiSearch } from '../api/tmdbApi';
 import { TMDB_IMAGE_BASE_URL } from '../constants/api';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 function useQuery() {
   return new URLSearchParams(useLocation().search);
@@ -13,6 +14,7 @@ function useQuery() {
 
 const Search = () => {
   const query = useQuery().get('q') || '';
+  usePageTitle(query ? `Search: ${query}` : 'Search');
   const [results, setResults] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);

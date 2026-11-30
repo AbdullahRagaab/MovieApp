@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import TrailerButton from '../components/TrailerButton';
 import WatchlistButton from '../components/WatchlistButton';
+import { usePageTitle } from '../hooks/usePageTitle';
 import { useParams, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import ErrorState from '../components/ErrorState';
@@ -11,6 +12,7 @@ import { formatRuntime, getRatingColor } from '../utils/helpers';
 const MovieDetails = () => {
   const { id } = useParams();
   const [movie, setMovie] = useState(null);
+  usePageTitle(movie?.title);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);

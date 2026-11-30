@@ -3,8 +3,10 @@ import MainLayout from '../layouts/MainLayout';
 import ErrorState from '../components/ErrorState';
 import MovieGrid from '../components/MovieGrid';
 import { getPopularShows, getTopRatedShows, getShowsAiringToday } from '../api/tmdbApi';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 const Shows = () => {
+  usePageTitle('TV Shows');
   const [popular, setPopular] = useState([]);
   const [topRated, setTopRated] = useState([]);
   const [airing, setAiring] = useState([]);
