@@ -1,6 +1,6 @@
-import { Moon, Sun, Search } from 'lucide-react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { Moon, Sun, Search, Menu, X } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useThemeStore } from '../store/themeStore';
 import SearchBar from './SearchBar';
 import { motion } from 'framer-motion';
@@ -11,14 +11,33 @@ import filmIcon from '../../public/icons8-film-white.png';
  * Navbar Component
  * Top navigation bar with branding, theme toggle, and search
  */
+export const NAV_LINKS = [
+  { to: '/movies', label: 'Movies' },
+  { to: '/shows', label: 'TV Shows' },
+  { to: '/genres', label: 'Genres' },
+  { to: '/watchlist', label: 'Watchlist' },
+  { to: '/dashboard', label: 'Dashboard' },
+];
+
+const linkClass = ({ isActive }) =>
+  `transition-colors font-medium hover:text-primary ${
+    isActive ? 'text-primary' : 'text-gray-700 dark:text-gray-300'
+  }`;
+
 const Navbar = () => {
-  const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const { isDark, toggleTheme } = useThemeStore();
   const [showSearchModal, setShowSearchModal] = useState(false);
 
+  // Close the mobile menu after any navigation
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   return (
     <>
-      <nav className="bg-white dark:bg-dark-card border-b border-gray-200 dark:border-dark-border sticky top-0 z-50 transition-colors">
+      <nav aria-label="Main" className="bg-white dark:bg-dark-card border-b border-gray-200 dark:border-dark-border sticky top-0 z-50 transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
@@ -34,38 +53,13 @@ const Navbar = () => {
               </span>
             </Link>
 
-            {/* Navigation Links */}
+            {/* Navigation Links (desktop) */}
             <div className="hidden md:flex items-center gap-8">
-              <Link
-                to="/movies"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
-              >
-                Movies
-              </Link>
-              <Link
-                to="/shows"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
-              >
-                TV Shows
-              </Link>
-              <Link
-                to="/genres"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
-              >
-                Genres
-              </Link>
-              <Link
-                to="/watchlist"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
-              >
-                Watchlist
-              </Link>
-              <Link
-                to="/dashboard"
-                className="text-gray-700 dark:text-gray-300 hover:text-primary transition-colors font-medium"
-              >
-                Dashboard
-              </Link>
+              {NAV_LINKS.map((l) => (
+                <NavLink key={l.to} to={l.to} className={linkClass}>
+                  {l.label}
+                </NavLink>
+              ))}
             </div>
 
             {/* Right Section - Search, Theme Toggle */}
@@ -93,9 +87,40 @@ const Navbar = () => {
                   <Moon className="w-5 h-5 text-gray-700" />
                 )}
               </button>
+
+              {/* Mobile menu button */}
+              <button
+                type="button"
+                onClick={() => setMenuOpen((o) => !o)}
+                className="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-dark-border rounded-lg transition-colors"
+                aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+              >
+                {menuOpen ? (
+                  <X className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+                ) : (
+                  <Menu className="w-5 h-5 text-gray-700 dark:text-gray-300" />
+                )}
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Mobile menu */}
+        {menuOpen && (
+          <div id="mobile-menu" className="md:hidden border-t border-gray-200 dark:border-dark-border px-4 py-3 flex flex-col gap-1">
+            {NAV_LINKS.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                className={(st) => `${linkClass(st)} py-3 px-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-border`}
+              >
+                {l.label}
+              </NavLink>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* Search Modal */}

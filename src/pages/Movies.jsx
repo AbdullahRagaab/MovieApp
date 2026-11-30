@@ -8,12 +8,14 @@ import ErrorState from '../components/ErrorState';
 import { discoverMovies, getMovieGenres } from '../api/tmdbApi';
 import { useMovieFilters } from '../hooks/useMovieFilters';
 import { SORT_OPTIONS, RATING_OPTIONS, YEAR_OPTIONS } from '../constants/api';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 /**
  * Movies Page
  * Browse and filter movies with pagination
  */
 const Movies = () => {
+  usePageTitle('Movies');
   const [movies, setMovies] = useState([]);
   const [genres, setGenres] = useState([]);
   const [totalPages, setTotalPages] = useState(1);

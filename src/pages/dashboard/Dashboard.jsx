@@ -4,14 +4,16 @@ import ErrorState from '../../components/ErrorState';
 import { Bar, Pie, Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import { getPopularMovies, getTopRatedMovies, getMovieGenres } from '../../api/tmdbApi';
+import { usePageTitle } from '../../hooks/usePageTitle';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, PointElement, LineElement, Title, Tooltip, Legend);
 
 const Dashboard = () => {
+  usePageTitle('Dashboard');
   const [genreCounts, setGenreCounts] = useState({});
   const [topRatedSummary, setTopRatedSummary] = useState([]);
   const [moviesByYear, setMoviesByYear] = useState({});
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [genreNames, setGenreNames] = useState({});
   const [reloadKey, setReloadKey] = useState(0);
