@@ -1,15 +1,12 @@
 import axios from 'axios';
-import { TMDB_API_KEY, TMDB_BASE_URL } from '../constants/api';
+import { TMDB_BASE_URL } from '../constants/api';
 
 /**
  * Axios instance configured for TMDB API
- * All requests include the API key automatically
+ * Requests go through /api/tmdb, which adds the API key on the server
  */
 const api = axios.create({
   baseURL: TMDB_BASE_URL,
-  params: {
-    api_key: TMDB_API_KEY,
-  },
 });
 
 // ============= MOVIES API =============
