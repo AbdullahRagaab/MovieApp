@@ -11,6 +11,7 @@ const ShowDetails = lazy(() => import('./pages/ShowDetails'));
 const Actor = lazy(() => import('./pages/Actor'));
 const Search = lazy(() => import('./pages/Search'));
 const Genres = lazy(() => import('./pages/Genres'));
+const Watchlist = lazy(() => import('./pages/Watchlist'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 
 const App = () => {
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="/actor/:id" element={<Actor />} />
         <Route path="/search" element={<Search />} />
         <Route path="/genres" element={<Genres />} />
+        <Route path="/watchlist" element={<Watchlist />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="*" element={<MainLayout><div className="py-32 text-center"><h2 className="text-3xl font-bold">404 - Page Not Found</h2></div></MainLayout>} />
       </Routes>

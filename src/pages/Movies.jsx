@@ -6,7 +6,7 @@ import MovieGrid from '../components/MovieGrid';
 import Pagination from '../components/Pagination';
 import ErrorState from '../components/ErrorState';
 import { discoverMovies, getMovieGenres } from '../api/tmdbApi';
-import { useFiltersStore } from '../store/filtersStore';
+import { useMovieFilters } from '../hooks/useMovieFilters';
 import { SORT_OPTIONS, RATING_OPTIONS, YEAR_OPTIONS } from '../constants/api';
 
 /**
@@ -33,7 +33,7 @@ const Movies = () => {
     setSortBy,
     setCurrentPage,
     resetFilters,
-  } = useFiltersStore();
+  } = useMovieFilters();
 
   // Fetch genres on mount
   useEffect(() => {
@@ -108,22 +108,18 @@ const Movies = () => {
         ? selectedGenres.filter((g) => g !== genreId)
         : [...selectedGenres, genreId]
     );
-    setCurrentPage(1);
   };
 
   const handleRatingChange = (rating) => {
     setSelectedRating(selectedRating === rating ? null : rating);
-    setCurrentPage(1);
   };
 
   const handleYearChange = (year) => {
     setSelectedYear(selectedYear === year ? null : year);
-    setCurrentPage(1);
   };
 
   const handleSortChange = (sort) => {
     setSortBy(sort);
-    setCurrentPage(1);
   };
 
   return (
