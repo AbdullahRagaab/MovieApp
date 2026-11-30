@@ -26,7 +26,7 @@ export default [
     },
   },
   {
-    files: ['**/*.test.{js,jsx}', 'src/test/**', 'vite.config.js', 'eslint.config.js', 'tailwind.config.js', 'postcss.config.js'],
+    files: ['**/*.test.{js,jsx}', 'src/test/**', 'api/**', 'vite.config.js', 'eslint.config.js', 'tailwind.config.js', 'postcss.config.js'],
     languageOptions: { globals: { ...globals.browser, ...globals.node, ...globals.vitest } },
   },
 ];
