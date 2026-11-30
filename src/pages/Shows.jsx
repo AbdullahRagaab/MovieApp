@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import MainLayout from '../layouts/MainLayout';
+import ErrorState from '../components/ErrorState';
 import MovieGrid from '../components/MovieGrid';
 import { getPopularShows, getTopRatedShows, getShowsAiringToday } from '../api/tmdbApi';
 
@@ -8,11 +9,14 @@ const Shows = () => {
   const [topRated, setTopRated] = useState([]);
   const [airing, setAiring] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetch = async () => {
       try {
         setLoading(true);
+        setError(false);
         const [p, t, a] = await Promise.all([
           getPopularShows(1),
           getTopRatedShows(1),
@@ -23,12 +27,21 @@ const Shows = () => {
         setAiring(a.data.results);
       } catch (err) {
         console.error(err);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
     fetch();
-  }, []);
+  }, [reloadKey]);
+
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState message="Could not load TV shows." onRetry={() => setReloadKey((k) => k + 1)} />
+      </MainLayout>
+    );
+  }
 
   return (
     <MainLayout>

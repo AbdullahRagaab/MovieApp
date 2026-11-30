@@ -4,9 +4,18 @@ import { create } from 'zustand';
  * Search Store - Manages global search state
  * Stores search query and recent searches
  */
+const loadRecent = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('recentSearches'));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+};
+
 export const useSearchStore = create((set) => ({
   searchQuery: '',
-  recentSearches: JSON.parse(localStorage.getItem('recentSearches')) || [],
+  recentSearches: loadRecent(),
   
   setSearchQuery: (query) => set({ searchQuery: query }),
   

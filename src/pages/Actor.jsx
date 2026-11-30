@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
+import ErrorState from '../components/ErrorState';
 import { getActorDetails } from '../api/tmdbApi';
 import { TMDB_IMAGE_BASE_URL } from '../constants/api';
 
@@ -8,21 +9,34 @@ const Actor = () => {
   const { id } = useParams();
   const [actor, setActor] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetch = async () => {
       try {
         setLoading(true);
+        setError(false);
+        setActor(null);
         const res = await getActorDetails(id);
         setActor(res.data);
       } catch (err) {
         console.error(err);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
     fetch();
-  }, [id]);
+  }, [id, reloadKey]);
+
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState message="Could not load this person." onRetry={() => setReloadKey((k) => k + 1)} />
+      </MainLayout>
+    );
+  }
 
   if (loading || !actor) {
     return (

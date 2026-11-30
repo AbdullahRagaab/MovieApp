@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import MainLayout from '../layouts/MainLayout';
 import MovieGrid from '../components/MovieGrid';
 import Pagination from '../components/Pagination';
+import ErrorState from '../components/ErrorState';
 import { discoverMovies, getMovieGenres } from '../api/tmdbApi';
 import { useFiltersStore } from '../store/filtersStore';
 import { SORT_OPTIONS, RATING_OPTIONS, YEAR_OPTIONS } from '../constants/api';
@@ -17,6 +18,8 @@ const Movies = () => {
   const [genres, setGenres] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const {
     selectedGenres,
@@ -55,6 +58,7 @@ const Movies = () => {
     const fetchMovies = async () => {
       try {
         setLoading(true);
+        setError(false);
 
         const filters = {
           sort_by: sortBy,
@@ -71,25 +75,32 @@ const Movies = () => {
           filters['primary_release_year'] = selectedYear;
         }
 
+        // Ignore titles with only a handful of votes when ranking by rating
+        if (sortBy === 'vote_average.desc') {
+          filters['vote_count.gte'] = 200;
+        }
+
         // Add rating filter
         if (selectedRating) {
           const [minRating, maxRating] = selectedRating.split('-').map(Number);
           filters['vote_average.gte'] = minRating;
           filters['vote_average.lte'] = maxRating;
+          filters['vote_count.gte'] = Math.max(filters['vote_count.gte'] || 0, 50);
         }
 
         const response = await discoverMovies(filters, currentPage);
         setMovies(response.data.results);
-        setTotalPages(response.data.total_pages);
+        setTotalPages(Math.min(response.data.total_pages, 500));
       } catch (error) {
         console.error('Error fetching movies:', error);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
 
     fetchMovies();
-  }, [selectedGenres, selectedYear, selectedRating, sortBy, currentPage]);
+  }, [selectedGenres, selectedYear, selectedRating, sortBy, currentPage, reloadKey]);
 
   const handleGenreToggle = (genreId) => {
     setSelectedGenres(
@@ -323,13 +334,17 @@ const Movies = () => {
         </div>
 
         {/* Movies Grid */}
-        <MovieGrid movies={movies} isLoading={loading} />
+        {error ? (
+          <ErrorState message="Could not load movies." onRetry={() => setReloadKey((k) => k + 1)} />
+        ) : (
+          <MovieGrid movies={movies} isLoading={loading} />
+        )}
 
         {/* Pagination */}
         {totalPages > 1 && (
           <Pagination
             currentPage={currentPage}
-            totalPages={Math.min(totalPages, 500)}
+            totalPages={totalPages}
             onPageChange={setCurrentPage}
           />
         )}

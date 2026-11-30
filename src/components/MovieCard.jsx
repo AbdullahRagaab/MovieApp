@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Star, Play } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { TMDB_IMAGE_BASE_URL } from '../constants/api';
 import { formatRating, truncateText } from '../utils/helpers';
 
@@ -11,23 +11,21 @@ import { formatRating, truncateText } from '../utils/helpers';
  * @param {boolean} isShow - Whether it's a TV show
  */
 const MovieCard = ({ movie, isShow = false }) => {
-  const navigate = useNavigate();
   const id = movie.id;
   const title = movie.title || movie.name;
   const image = movie.poster_path;
   const rating = movie.vote_average;
   const releaseDate = movie.release_date || movie.first_air_date;
 
-  const handleClick = () => {
-    navigate(isShow ? `/show/${id}` : `/movie/${id}`);
-  };
+  const isTv = isShow || movie.media_type === 'tv';
+  const to = isTv ? `/show/${id}` : `/movie/${id}`;
 
   return (
+    <Link to={to} className="block w-full max-w-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
     <motion.div
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      onClick={handleClick}
-      className="card-hover w-full max-w-xs"
+      className="card-hover w-full"
     >
       {/* Image Container */}
       <div className="relative overflow-hidden rounded-t-lg h-64 bg-gray-200 dark:bg-dark-border">
@@ -77,6 +75,7 @@ const MovieCard = ({ movie, isShow = false }) => {
         </p>
       </div>
     </motion.div>
+    </Link>
   );
 };
 
