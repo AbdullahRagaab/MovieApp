@@ -160,13 +160,13 @@ const Home = () => {
         {/* Trending Slider */}
         <Slider
           movies={trendingMovies}
-          title="🔥 Trending This Week"
+          title="Trending This Week"
         />
 
         {/* Popular Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            🎯 Popular Movies
+            Popular Movies
           </h2>
           <MovieGrid movies={popularMovies.slice(0, 10)} />
         </div>
@@ -174,7 +174,7 @@ const Home = () => {
         {/* Top Rated Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            ⭐ Top Rated Movies
+            Top Rated Movies
           </h2>
           <MovieGrid movies={topRatedMovies.slice(0, 10)} />
         </div>
@@ -182,7 +182,7 @@ const Home = () => {
         {/* Upcoming Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            📅 Upcoming Movies
+            Upcoming Movies
           </h2>
           <MovieGrid movies={upcomingMovies.slice(0, 10)} />
         </div>

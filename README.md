@@ -9,7 +9,7 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 - Home with a featured title, trending slider, and popular, top rated and upcoming rows
 - Movies: filter by genre, rating and year, sort by trending, top rated (with a minimum vote count), newest or highest grossing, paginated
 - TV Shows: popular, top rated and airing today
-- Movie and TV details: overview, trailer, cast, images, similar titles, seasons
+- Movie and TV details: overview, rating, runtime, cast, similar titles, seasons
 - Actor pages: biography, known for, photos. Cast members link to their page
 - Search across movies, TV shows and people, with pagination
 - Browse by genre
