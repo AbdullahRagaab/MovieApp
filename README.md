@@ -4,6 +4,13 @@ A responsive movie and TV discovery app built with React and Vite. It uses live 
 
 **Live demo:** https://abdullah-filmorama-app.vercel.app
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Movies, top rated](docs/screenshots/movies-top-rated.png)<br>Movies with filters and sorting | ![Movie details](docs/screenshots/movie-details.png)<br>Movie details with linked cast |
+| ![Search](docs/screenshots/search.png)<br>Search across people, movies and shows | ![Dashboard](docs/screenshots/dashboard.png)<br>Dashboard |
+
 ## Features
 
 - Home with a featured title, trending slider, and popular, top rated and upcoming rows
