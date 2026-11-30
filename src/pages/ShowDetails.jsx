@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import TrailerButton from '../components/TrailerButton';
 import WatchlistButton from '../components/WatchlistButton';
 import { useParams, Link } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
@@ -55,7 +56,10 @@ const ShowDetails = () => {
         </div>
         <div className="md:col-span-2">
           <h1 className="text-4xl font-bold mb-2">{show.name}</h1>
-          <div className="mb-4"><WatchlistButton movie={show} isTv variant="full" /></div>
+          <div className="mb-4 flex flex-wrap gap-3">
+            <TrailerButton videos={show.videos} title={show.name} />
+            <WatchlistButton movie={show} isTv variant="full" />
+          </div>
           <p className="text-gray-500 mb-4">{show.tagline}</p>
 
           <h3 className="font-semibold text-lg mb-2">Overview</h3>
