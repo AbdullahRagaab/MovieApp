@@ -1,76 +1,75 @@
 # Filmorama
 
-Filmorama is a polished, responsive Movie & TV discovery web application built with React and Vite. It integrates directly with The Movie Database (TMDB) API to provide live movie, TV show, and people data — including trending content, detailed pages, search, and charts powered by Chart.js.
+A responsive movie and TV discovery app built with React and Vite. It uses live data from [The Movie Database (TMDB)](https://www.themoviedb.org) API: trending and popular titles, filters, details, cast, search and charts.
 
-This repository contains a production-ready frontend (no authentication) built using modern tools and best practices.
+**Live demo:** https://abdullah-filmorama-app.vercel.app
 
-**Live demo:** (https://abdullah-filmorama-app.vercel.app/).
+## Screenshots
 
-**Highlights**
-- Clean, Figma-like UI built with Tailwind CSS and Framer Motion animations
-- TMDB-backed data for movies, TV shows, and people (no mock data)
-- Multi-page routing with `react-router-dom`
-- Global state with `zustand` (theme, search, filters)
-- Chart-driven dashboard (Chart.js) showing genres, ratings, and movies-by-year
-- Fully responsive design and dark/light themes
+| | |
+| --- | --- |
+| ![Movies, top rated](docs/screenshots/movies-top-rated.png)<br>Movies with filters and sorting | ![Movie details](docs/screenshots/movie-details.png)<br>Movie details with linked cast |
+| ![Search](docs/screenshots/search.png)<br>Search across people, movies and shows | ![Dashboard](docs/screenshots/dashboard.png)<br>Dashboard |
 
-**Tech stack**
-- React (JSX) + Vite
-- Tailwind CSS, PostCSS, Autoprefixer
-- Axios (TMDB API requests)
-- Zustand (state management)
-- React Router (routing)
-- Chart.js + react-chartjs-2 (charts)
-- Lucide React (icons)
-- Framer Motion (animations)
+## Features
 
-**Important**: This app uses TMDB as the single data source. There is no login/authentication and no external mock APIs.
+- Home with a featured title, trending slider, and popular, top rated and upcoming rows
+- Movies: filter by genre, rating and year, sort by trending, top rated (with a minimum vote count), newest or highest grossing, paginated
+- TV Shows: popular, top rated and airing today
+- Movie and TV details: overview, rating, runtime, cast, similar titles, seasons
+- Actor pages: biography, known for, photos. Cast members link to their page
+- Search across movies, TV shows and people, with pagination
+- Browse by genre
+- Dashboard with Chart.js charts (release years, genres and ratings of popular movies)
+- Dark and light theme, saved between visits
+- Loading skeletons and error messages with a retry button
+- Direct links and page refresh work on every route
 
-**Table of contents**
-- **Features**
-- **Prerequisites**
-- **Quick start**
-- **Environment / TMDB API key**
-- **Project structure**
-- **Scripts**
-- **Deployment**
-- **Customizations & Notes**
-- **Troubleshooting**
-- **Contributing**
-- **License & Credits**
+## Stack
 
-**Features (implemented)**
-- Home: Hero, trending slider, popular, top-rated, upcoming sections
-- Movies page: filters (genre, rating, year, sort), pagination
-- TV Shows page: popular, top-rated, airing today
-- Movie details: overview, trailer (if available), cast, images gallery, similar movies, rating
-- TV show details: overview, seasons, cast, similar shows
-- Actor details: biography, credits (movies/TV), images
-- Search: multi-search for movies, TV shows, and people
-- Genres: browse movies by genre
-- Dashboard: Chart.js visualizations (popular genres, top-rated summary, movies by year)
-- Shared components: `Navbar`, `Footer`, `MovieCard`, `MovieGrid`, `Slider`, `SearchBar`, `Pagination`, chart components
+- React 18, Vite, React Router
+- Tailwind CSS, Framer Motion, Lucide icons
+- Zustand for state (theme, search history, filters)
+- Axios for TMDB requests
+- Chart.js with react-chartjs-2
 
----
+## Run locally
 
-<img width="1363" height="647" alt="Image" src="https://github.com/user-attachments/assets/92a8e6e4-08fe-48a8-8072-db5f748aa8e2" />
+You need Node.js 18 or newer and a free TMDB API key (v3).
 
-<img width="1356" height="642" alt="Image" src="https://github.com/user-attachments/assets/dc70da95-f424-478d-949b-d22c3ca215eb" />
+```bash
+git clone https://github.com/AbdullahRagaab/MovieApp.git
+cd MovieApp
+npm install
+echo "VITE_TMDB_API_KEY=your_tmdb_v3_key" > .env
+npm run dev
+```
 
-<img width="1343" height="634" alt="Image" src="https://github.com/user-attachments/assets/78fd235a-0bb1-40fb-a1aa-b11c35485872" />
+Open http://localhost:5173.
 
-<img width="1344" height="626" alt="Image" src="https://github.com/user-attachments/assets/e68da25c-e50e-43c9-8281-be129e014e19" />
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-<img width="1339" height="624" alt="Image" src="https://github.com/user-attachments/assets/ba47215d-b233-4f03-af2e-6182dede4a7b" />
+## Project structure
 
-<img width="1336" height="629" alt="Image" src="https://github.com/user-attachments/assets/a9254523-e2a2-4ded-8a50-d4f1f3035b2b" />
+```
+src/
+  api/          TMDB requests
+  components/   Navbar, Footer, MovieCard, MovieGrid, Slider, SearchBar, Pagination, ErrorState
+  constants/    API settings, sort and filter options
+  layouts/      Page layout
+  pages/        Home, Movies, Shows, details, Actor, Search, Genres, Dashboard
+  store/        Zustand stores
+  utils/        Helpers
+```
 
-<img width="1340" height="634" alt="Image" src="https://github.com/user-attachments/assets/92027c10-8fe5-4e2b-a224-c4fb8a554e15" />
+## Deploy
 
-<img width="1329" height="625" alt="Image" src="https://github.com/user-attachments/assets/c00791e8-0530-40b0-8857-fca0781d41d1" />
+The app is deployed on Vercel. Set `VITE_TMDB_API_KEY` in the project settings. `vercel.json` rewrites all routes to `index.html` so deep links and refresh work.
 
-<img width="1340" height="636" alt="Image" src="https://github.com/user-attachments/assets/266c4e96-bd2f-423e-bcdd-90d704bbecdc" />
+## Credits
 
-<img width="1343" height="632" alt="Image" src="https://github.com/user-attachments/assets/b669dbb8-7563-4cae-a4c0-a1209eafecc6" />
-
-<img width="1329" height="627" alt="Image" src="https://github.com/user-attachments/assets/a4be7ed5-79ca-4964-baed-596357dc8be7" />
+Data and images are provided by [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB.

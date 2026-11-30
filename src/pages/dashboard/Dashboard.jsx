@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import MainLayout from '../../layouts/MainLayout';
+import ErrorState from '../../components/ErrorState';
 import { Bar, Pie, Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, ArcElement, PointElement, LineElement, Title, Tooltip, Legend } from 'chart.js';
 import { getPopularMovies, getTopRatedMovies, getMovieGenres } from '../../api/tmdbApi';
@@ -11,11 +12,15 @@ const Dashboard = () => {
   const [topRatedSummary, setTopRatedSummary] = useState([]);
   const [moviesByYear, setMoviesByYear] = useState({});
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [genreNames, setGenreNames] = useState({});
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchCharts = async () => {
       try {
         setLoading(true);
+        setError(false);
         // Fetch some popular movies and top-rated movies to build example charts
         const [popularRes, topRes, genresRes] = await Promise.all([
           getPopularMovies(1),
@@ -25,6 +30,7 @@ const Dashboard = () => {
 
         const genresMap = {};
         genresRes.data.genres.forEach(g => (genresMap[g.id] = g.name));
+        setGenreNames(genresMap);
 
         // Most popular genres (count occurrences in popular list)
         const counts = {};
@@ -47,15 +53,16 @@ const Dashboard = () => {
         setMoviesByYear(years);
       } catch (err) {
         console.error(err);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
 
     fetchCharts();
-  }, []);
+  }, [reloadKey]);
 
-  const genreLabels = Object.keys(genreCounts).map(id => id);
+  const genreLabels = Object.keys(genreCounts).map(id => genreNames[id] || id);
   const genreData = Object.values(genreCounts);
 
   const years = Object.keys(moviesByYear).sort();
@@ -87,7 +94,7 @@ const Dashboard = () => {
     labels: topRatedSummary.map(t => t.title),
     datasets: [
       {
-        label: 'Top-rated (sample)',
+        label: 'Rating',
         data: topRatedSummary.map(t => t.rating),
         borderColor: 'rgba(75,192,192,1)',
         backgroundColor: 'rgba(75,192,192,0.2)'
@@ -95,24 +102,32 @@ const Dashboard = () => {
     ]
   };
 
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState message="Could not load the charts." onRetry={() => setReloadKey((k) => k + 1)} />
+      </MainLayout>
+    );
+  }
+
   return (
     <MainLayout>
       <div className="space-y-8">
-        <h2 className="text-3xl font-bold">Dashboard (Charts)</h2>
+        <h2 className="text-3xl font-bold">Dashboard</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="card p-4">
-            <h3 className="font-semibold mb-4">Movies by Year</h3>
+            <h3 className="font-semibold mb-4">Release years of the 20 most popular movies</h3>
             <Bar data={barData} />
           </div>
 
           <div className="card p-4">
-            <h3 className="font-semibold mb-4">Most Popular Genres (sample)</h3>
+            <h3 className="font-semibold mb-4">Genres of the 20 most popular movies</h3>
             <Pie data={pieData} />
           </div>
 
           <div className="card p-4 md:col-span-2">
-            <h3 className="font-semibold mb-4">Top Rated Movies (sample)</h3>
+            <h3 className="font-semibold mb-4">Top rated movies</h3>
             <Line data={lineData} />
           </div>
         </div>

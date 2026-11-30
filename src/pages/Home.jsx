@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Play, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
+import ErrorState from '../components/ErrorState';
 import Slider from '../components/Slider';
 import MovieGrid from '../components/MovieGrid';
 import {
@@ -25,11 +26,14 @@ const Home = () => {
   const [upcomingMovies, setUpcomingMovies] = useState([]);
   const [featuredMovie, setFeaturedMovie] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
+        setError(false);
         const [trending, popular, topRated, upcoming] = await Promise.all([
           getTrendingMovies('week'),
           getPopularMovies(1),
@@ -47,13 +51,14 @@ const Home = () => {
         setFeaturedMovie(trendingData[0]);
       } catch (error) {
         console.error('Error fetching home data:', error);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
 
     fetchData();
-  }, []);
+  }, [reloadKey]);
 
   const handlePlayClick = () => {
     if (featuredMovie) {
@@ -68,6 +73,14 @@ const Home = () => {
           <div className="shimmer h-96 rounded-lg"></div>
           <div className="shimmer h-64 rounded-lg"></div>
         </div>
+      </MainLayout>
+    );
+  }
+
+  if (error) {
+    return (
+      <MainLayout>
+        <ErrorState message="Could not load movies." onRetry={() => setReloadKey((k) => k + 1)} />
       </MainLayout>
     );
   }
@@ -147,13 +160,13 @@ const Home = () => {
         {/* Trending Slider */}
         <Slider
           movies={trendingMovies}
-          title="🔥 Trending This Week"
+          title="Trending This Week"
         />
 
         {/* Popular Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            🎯 Popular Movies
+            Popular Movies
           </h2>
           <MovieGrid movies={popularMovies.slice(0, 10)} />
         </div>
@@ -161,7 +174,7 @@ const Home = () => {
         {/* Top Rated Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            ⭐ Top Rated Movies
+            Top Rated Movies
           </h2>
           <MovieGrid movies={topRatedMovies.slice(0, 10)} />
         </div>
@@ -169,7 +182,7 @@ const Home = () => {
         {/* Upcoming Movies */}
         <div>
           <h2 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-6">
-            📅 Upcoming Movies
+            Upcoming Movies
           </h2>
           <MovieGrid movies={upcomingMovies.slice(0, 10)} />
         </div>
