@@ -77,3 +77,10 @@ describe('handler', () => {
     expect(res.statusCode).toBe(502);
   });
 });
+
+import { getTmdbPath as _g } from './tmdb.js';
+import { it as _it, expect as _expect } from 'vitest';
+_it('reads the sub-path from the rewrite query', () => {
+  _expect(_g('/api/tmdb?path=movie/popular&page=2')).toBe('movie/popular');
+  _expect(_g('/api/tmdb?path=account/1')).toBeNull();
+});

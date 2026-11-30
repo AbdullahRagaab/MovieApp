@@ -7,8 +7,9 @@ const ALLOWED_ROOTS = new Set(['movie', 'tv', 'person', 'discover', 'search', 't
 
 /** Turn the request URL into a safe TMDB path, or null if it is not allowed. */
 export const getTmdbPath = (url) => {
-  const { pathname } = new URL(url, 'http://localhost');
-  const rest = pathname.replace(/^\/api\/tmdb\/?/, '');
+  const u = new URL(url, 'http://localhost');
+  // On Vercel the rewrite passes the sub-path as ?path=...; locally it is in the pathname.
+  const rest = u.searchParams.get('path') ?? u.pathname.replace(/^\/api\/tmdb\/?/, '');
   const parts = rest.split('/').filter(Boolean);
   if (parts.length === 0 || !ALLOWED_ROOTS.has(parts[0])) return null;
   if (!parts.every((p) => /^[A-Za-z0-9_-]+$/.test(p))) return null;
